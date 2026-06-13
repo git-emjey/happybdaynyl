@@ -1268,9 +1268,20 @@
 
     let userInteracting = false;
 
-    document.addEventListener("touchstart", () => userInteracting = true, { passive: true });
-    document.addEventListener("mousedown", () => userInteracting = true);
-    document.addEventListener("keydown", () => userInteracting = true);
+    // only mark interaction when user touches NAV buttons (not whole page)
+    window.moveVideo = function (dir) {
+      userInteracting = true; // <-- only here now
+
+      const total = videoCards.length;
+
+      if (dir === 1) {
+        videoIndex = (videoIndex + 1) % total;
+      } else {
+        videoIndex = (videoIndex - 1 + total) % total;
+      }
+
+      updateVideoCarousel();
+    };
 
     // 🔥 SMOOTH INFINITE LOOP (no "stop")
     window.moveVideo = function (dir) {
@@ -1344,6 +1355,17 @@
     // initialize
     layoutFan();
     window.spinFan(0);
+
+    function pauseAllVideos() {
+      document.querySelectorAll(".video-card video").forEach(v => {
+        v.pause();
+      });
+    }
+
+    // stop video activity when user interacts with Exhibit C
+    document.getElementById("inp-name").addEventListener("focus", pauseAllVideos);
+    document.getElementById("inp-emoji").addEventListener("focus", pauseAllVideos);
+    document.getElementById("inp-msg").addEventListener("focus", pauseAllVideos);
   </script>
 
 </body>
