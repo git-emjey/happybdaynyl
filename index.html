@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, NYL 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Tokens ─────────────────────────────────────────── */
+    :root {
+      --black: #0d0d0d;
+      --off-white: #f5f0e8;
+      --yellow: #ffe135;
+      --red: #e8202a;
+      --muted: #6b6b6b;
+      --card-bg: #1a1a1a;
+      --border: #2e2e2e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Confetti rain ──────────────────────────────────── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 80px 24px 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 16px;
+    }
+
+    .hero__title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 11rem);
+      line-height: 0.92;
+      color: var(--off-white);
+    }
+
+    .hero__title span {
+      color: var(--yellow);
+      -webkit-text-stroke: 2px var(--yellow);
+    }
+
+    .hero__sub {
+      margin-top: 24px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    .hero__age-badge {
+      display: inline-block;
+      margin-top: 32px;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      padding: 10px 28px;
+      border-radius: 2px;
+      transform: rotate(-1.5deg);
+    }
+
+    /* ── Section wrapper ────────────────────────────────── */
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin-inline: auto;
+      padding: 72px 24px;
+    }
+
+    .section__label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .section__title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1;
+      margin-bottom: 48px;
+    }
+
+    /* ── VIDEO SPOTLIGHT ────────────────────────────────── */
+    .video-section {
+      background: #111;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: #000;
+      border: 2px solid var(--red);
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      max-width: 820px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Placeholder shown when no video is set */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .video-placeholder__icon {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .video-placeholder__text {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .video-caption {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .video-caption strong {
+      color: var(--red);
+    }
+
+    /* ── PHOTO GRID ─────────────────────────────────────── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.03) rotate(0.5deg);
+      border-color: var(--yellow);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* The "replace me" placeholder card */
+    .photo-card--placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-style: dashed;
+    }
+
+    .photo-card--placeholder .ph-icon {
+      font-size: 2.5rem;
+    }
+
+    .photo-card--placeholder .ph-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .photo-card__caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      padding: 32px 12px 10px;
+      font-size: 0.78rem;
+      color: var(--off-white);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .photo-card:hover .photo-card__caption {
+      opacity: 1;
+    }
+
+    /* ── FORUM ──────────────────────────────────────────── */
+    .forum-wrap {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    /* Compose box */
+    .forum-compose {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+
+    .forum-compose__row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .forum-compose__row input {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .forum-input {
+      width: 100%;
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--off-white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    .forum-input:focus {
+      border-color: var(--yellow);
+    }
+
+    .forum-input::placeholder {
+      color: var(--muted);
+    }
+
+    textarea.forum-input {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .forum-submit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .forum-submit__hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .btn-post {
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      padding: 10px 28px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-post:hover {
+      opacity: 0.88;
+    }
+
+    .btn-post:active {
+      transform: scale(0.97);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      padding: 12px 28px;
+      border-radius: 4px;
+      z-index: 999;
+      transition: transform 0.3s cubic-bezier(.22, 1, .36, 1), opacity 0.3s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Comment list */
+    .forum-count {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .forum-count span {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comment {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 18px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .comment__header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .comment__avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--black);
+    }
+
+    .comment__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .comment__name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--off-white);
+    }
+
+    .comment__time {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .comment__body {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .comment__emoji-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reaction-btn {
+      background: #111;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--off-white);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reaction-btn:hover,
+    .reaction-btn.active {
+      border-color: var(--yellow);
+      background: rgba(255, 225, 53, 0.08);
+    }
+
+    .forum-empty {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .forum-empty__icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    footer .footer-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    footer .footer-sub {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Lightbox ───────────────────────────────────────── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 2px solid var(--yellow);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: var(--off-white);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ── How-to banner (remove before deploy) ───────────── */
+    .howto {
+      background: #1a1200;
+      border: 1px dashed var(--yellow);
+      border-radius: 4px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #c8b860;
+    }
+
+    .howto strong {
+      color: var(--yellow);
+    }
+
+    .howto code {
+      background: rgba(255, 225, 53, 0.1);
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 56px 16px 44px;
+      }
+
+      .section {
+        padding: 52px 16px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .forum-compose__row {
+        flex-direction: column;
+      }
+
+      .forum-compose__row input {
+        min-width: unset;
+      }
+
+      .forum-submit {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-post {
+        width: 100%;
+        text-align: center;
+      }
+
+      .video-wrapper {
+        border-radius: 2px;
+      }
+    }
+
+    /* ───────── VIDEO CAROUSEL (PATCH ONLY) ───────── */
+
+    .carousel-container {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .video-card {
+      min-width: 100%;
+      padding: 0 12px;
+      transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+      transform: scale(0.85);
+      opacity: 0.35;
+      filter: blur(1px);
+    }
+
+    .video-card.active {
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    .video-card .video-wrapper {
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 2px solid var(--red);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .video-card iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--yellow);
+      background: rgba(255, 225, 53, 0.1);
+      color: var(--yellow);
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(255, 225, 53, 0.25);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .video-card {
+        padding: 0 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <div class="hero">
+    <p class="hero__eyebrow">⚠️ A public service announcement ⚠️</p>
+    <h1 class="hero__title">Happy<br><span>Birthday</span><br>Aldrin Nyl<br>Conde</h1>
+    <p class="hero__sub">
+      We gathered the most incriminating evidence we could find.
+      All of it is real. We have no regrets.
+    </p>
+    <!-- Edit the age below -->
+    <div class="hero__age-badge">Officially 21 years old 🎂</div>
+  </div>
+
+  <!-- ═══════════════ VIDEO SPOTLIGHT ═══════════════ -->
+  <div class="video-section">
+    <div class="section">
+      <p class="section__label">Exhibit A — The Video</p>
+      <h2 class="section__title">The Footage They Tried to Bury</h2>
+
+      <div class="carousel-container">
+
+        <button class="carousel-btn prev" onclick="moveVideo(-1)">❮</button>
+
+        <div class="carousel-track" id="videoTrack">
+
+          <div class="video-card active">
+            <div class="video-wrapper">
+              <video controls controlsList="nodownload noplaybackrate">
+                <source src="vids/vid1.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+          <div class="video-card active">
+            <div class="video-wrapper">
+              <video controls controlsList="nodownload noplaybackrate">
+                <source src="vids/vid2.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+          <div class="video-card active">
+            <div class="video-wrapper">
+              <video controls controlsList="nodownload noplaybackrate">
+                <source src="vids/vid3.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-btn next" onclick="moveVideo(1)">❯</button>
+
+      </div>
+
+      <p class="video-caption">
+        <strong>Warning:</strong> What you are about to see cannot be unseen.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PHOTO GALLERY ═══════════════ -->
+  <div class="section">
+    <p class="section__label">Exhibit B — The Archive</p>
+    <h2 class="section__title">A Life Poorly Documented</h2>
+
+    <!--
+    HOW TO ADD PHOTOS
+    Replace the placeholder cards below with real ones like this:
+
+    <div class="photo-card" onclick="openLightbox(this)">
+      <img src="photo1.jpg" alt="That time at the beach" />
+      <div class="photo-card__caption">That time at the beach (2019)</div>
+    </div>
+
+    Put your image files next to index.html in the repo.
+  -->
+    <div class="photo-grid">
+
+      <!-- Placeholder slots — replace with real photos -->
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="pics/pic1.jpg" alt="" />
+        <div class="photo-card__caption">sweat dreams sha</div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="pics/pic2.jpg" alt="" />
+        <div class="photo-card__caption">2log</div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="pics/pic3.jpg" alt="" />
+        <div class="photo-card__caption">sleeping beauty</div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="pics/pic4.jpg" alt="" />
+        <div class="photo-card__caption">sumakay ako sa jeepney~</div>
+      </div>
+      <div class="photo-card" onclick="openLightbox(this)">
+        <img src="pics/pic5.jpg" alt="" />
+        <div class="photo-card__caption">2log nanaman</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 6 here</div>
+      </div>
+
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 7 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 8 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 9 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 10 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 11 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 12 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 13 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 14 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 15 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 16 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 17 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 18 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 19 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 20 here</div>
+      </div>
+      <div class="photo-card photo-card--placeholder">
+        <div class="ph-icon">📸</div>
+        <div class="ph-label">Add photo 21 here 🎂</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ FORUM ═══════════════ -->
+  <div style="background:#0d0d0d; border-top:1px solid var(--border);">
+    <div class="section">
+      <p class="section__label">Exhibit C — Public Testimony</p>
+      <h2 class="section__title">Leave Your Comment Here</h2>
+
+      <div class="forum-wrap">
+
+        <!-- Compose -->
+        <div class="forum-compose">
+          <div class="forum-compose__row">
+            <input class="forum-input" id="inp-name" type="text" placeholder="Your name" maxlength="40" />
+            <input class="forum-input" id="inp-emoji" type="text" placeholder="Your emoji 🎂" maxlength="4" />
+          </div>
+          <textarea class="forum-input" id="inp-msg" placeholder="Write something for the birthday boy…"
+            maxlength="400"></textarea>
+          <div class="forum-submit" style="margin-top:12px;">
+            <span class="forum-submit__hint">Comments are public &amp; visible to everyone.</span>
+            <button class="btn-post" onclick="postComment()">Post It 🔥</button>
+          </div>
+        </div>
+
+        <!-- Count -->
+        <p class="forum-count" id="forum-count">Loading comments…</p>
+
+        <!-- List -->
+        <div class="comment-list" id="comment-list"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-title">We Love You ❤️</div>
+    <p class="footer-sub">Made with questionable affection · Happy Birthday Nyl!!</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox__close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script type="module">
+    /* ── Lightbox ── */
+    window.openLightbox = function (card) {
+      /* ── Lightbox ── */
+      window.openLightbox = function (card) {
+        const img = card.querySelector('img');
+        if (!img) return;
+
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      };
+
+      window.closeLightbox = function () {
+        document.getElementById('lightbox').classList.remove('open');
+      };
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    }
+    window.closeLightbox = function () {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ── Confetti ── */
+    (function () {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      const colors = ['#ffe135', '#e8202a', '#f5f0e8', '#ff6b6b', '#ffd700'];
+      let pieces = [];
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 4, h: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 1.5 + 0.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.08,
+          drift: (Math.random() - 0.5) * 0.5,
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+          ctx.fillStyle = p.color; ctx.globalAlpha = 0.75;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          p.y += p.speed; p.x += p.drift; p.angle += p.spin;
+          if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDPoWJ7JxPYTaytsu9X-XUzJK_6faZcoJY",
+      authDomain: "happy-bday-nyl.firebaseapp.com",
+      projectId: "happy-bday-nyl",
+      storageBucket: "happy-bday-nyl.firebasestorage.app",
+      messagingSenderId: "588503554933",
+      appId: "1:588503554933:web:d2216a7e339e1bdc52113c",
+      measurementId: "G-075MM1XENE"
+    };
+
+    /* ── Forum constants ── */
+    const REACTIONS = ['😂', '🔥', '💀', '🎂', '👑'];
+    const AVATAR_COLORS = ['#ffe135', '#e8202a', '#4ecdc4', '#ff6b6b', '#a8e6cf', '#ffaaa5', '#ffd93d', '#6bcb77'];
+    // localStorage key used only to remember which reactions THIS user clicked
+    const MY_REACTIONS_KEY = 'bday_my_reactions_v1';
+
+    /* ── Firebase init (module shim via CDN) ── */
+    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js').then(({ initializeApp }) => {
+      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js').then(({
+        getFirestore, collection, addDoc, onSnapshot,
+        query, orderBy, serverTimestamp, doc, updateDoc, increment
+      }) => {
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+        const col = collection(db, 'roast_comments');
+
+        /* ── Helpers ── */
+        function myReactions() {
+          try { return JSON.parse(localStorage.getItem(MY_REACTIONS_KEY)) || {}; }
+          catch { return {}; }
+        }
+        function saveMyReaction(docId, emoji, val) {
+          const r = myReactions();
+          if (!r[docId]) r[docId] = {};
+          r[docId][emoji] = val;
+          localStorage.setItem(MY_REACTIONS_KEY, JSON.stringify(r));
+        }
+
+        function timeAgo(ts) {
+          if (!ts) return 'just now';
+          const diff = Math.floor((Date.now() - ts.toMillis()) / 1000);
+          if (diff < 60) return 'just now';
+          if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+          if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+          return Math.floor(diff / 86400) + 'd ago';
+        }
+
+        function avatarColor(name) {
+          let h = 0;
+          for (let c of name) h = (h * 31 + c.charCodeAt(0)) & 0xffff;
+          return AVATAR_COLORS[h % AVATAR_COLORS.length];
+        }
+
+        function escHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        /* ── Render ── */
+        function renderComments(docs) {
+          const list = document.getElementById('comment-list');
+          const count = document.getElementById('forum-count');
+          const mine = myReactions();
+
+          count.innerHTML = `<span>${docs.length}</span> comment${docs.length !== 1 ? 's' : ''} — be brutal, he can take it`;
+
+          if (docs.length === 0) {
+            list.innerHTML = `<div class="forum-empty"><div class="forum-empty__icon">💬</div>No comments yet. Be the first to embarrass him.</div>`;
+            return;
+          }
+
+          list.innerHTML = docs.map(d => {
+            const c = d.data();
+            const docId = d.id;
+            const initials = c.name.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) || '?';
+            const bg = avatarColor(c.name);
+            const myR = mine[docId] || {};
+
+            const reactionHTML = REACTIONS.map(emoji => {
+              const cnt = (c.reactions && c.reactions[emoji]) || 0;
+              const active = myR[emoji] ? 'active' : '';
+              return `<button class="reaction-btn ${active}" onclick="reactTo('${docId}','${emoji}')">${emoji} ${cnt}</button>`;
+            }).join('');
+
+            return `
+            <div class="comment" id="c-${docId}">
+              <div class="comment__header">
+                <div class="comment__avatar" style="background:${bg}">${c.emoji || initials}</div>
+                <div class="comment__meta">
+                  <span class="comment__name">${escHtml(c.name)}</span>
+                  <span class="comment__time">${timeAgo(c.createdAt)}</span>
+                </div>
+              </div>
+              <div class="comment__body">${escHtml(c.msg)}</div>
+              <div class="comment__emoji-row">${reactionHTML}</div>
+            </div>`;
+          }).join('');
+        }
+
+        /* ── Real-time listener ── */
+        const q = query(col, orderBy('createdAt', 'desc'));
+        onSnapshot(q, snap => renderComments(snap.docs));
+
+        /* ── Post comment ── */
+        window.postComment = async function () {
+          const name = document.getElementById('inp-name').value.trim();
+          const emoji = document.getElementById('inp-emoji').value.trim();
+          const msg = document.getElementById('inp-msg').value.trim();
+
+          if (!name) { showToast('Put your name so he knows who to blame 😅'); return; }
+          if (!msg) { showToast("Write something! Don't be shy 🔥"); return; }
+
+          const btn = document.querySelector('.btn-post');
+          btn.disabled = true;
+          btn.textContent = 'Posting…';
+
+          try {
+            await addDoc(col, {
+              name, emoji: emoji || null, msg,
+              reactions: {}, createdAt: serverTimestamp()
+            });
+            document.getElementById('inp-msg').value = '';
+            showToast("Posted! 🎉 He'll never live this down.");
+          } catch (e) {
+            console.error(e);
+            showToast('Something went wrong. Try again!');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Post It 🔥';
+          }
+        };
+
+        /* ── React ── */
+        window.reactTo = async function (docId, emoji) {
+          const mine = myReactions();
+          const myR = mine[docId] || {};
+          const already = !!myR[emoji];
+
+          saveMyReaction(docId, emoji, !already);
+
+          try {
+            const ref = doc(db, 'roast_comments', docId);
+            await updateDoc(ref, {
+              [`reactions.${emoji}`]: increment(already ? -1 : 1)
+            });
+          } catch (e) {
+            // roll back local state on failure
+            saveMyReaction(docId, emoji, already);
+            console.error(e);
+          }
+        };
+
+      }); // firestore
+    }); // firebase-app
+
+    /* ── Toast ── */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // Enter to post
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && document.activeElement.id === 'inp-msg') {
+        e.preventDefault(); window.postComment && window.postComment();
+      }
+    });
+
+    // Show loading state while Firebase initialises
+    document.getElementById('forum-count').textContent = 'Loading comments…';
+    document.getElementById('comment-list').innerHTML =
+      `<div class="forum-empty"><div class="forum-empty__icon">⏳</div>Connecting to the roast board…</div>`;
+
+    let videoIndex = 0;
+
+    const videoTrack = document.getElementById("videoTrack");
+    const videoCards = document.querySelectorAll(".video-card");
+
+    function updateVideoCarousel() {
+      const width = videoCards[0].offsetWidth;
+      videoTrack.style.transform = `translateX(${-videoIndex * width}px)`;
+
+      videoCards.forEach((c, i) => {
+        const video = c.querySelector("video");
+
+        c.classList.toggle("active", i === videoIndex);
+
+        // ▶️ PLAY only active video
+        if (video) {
+          if (i === videoIndex) {
+            video.play().catch(() => { });
+          } else {
+            video.pause();
+            video.currentTime = 0; // optional: reset
+          }
+        }
+      });
+    }
+
+    // 🔥 SMOOTH INFINITE LOOP (no "stop")
+    window.moveVideo = function (dir) {
+      const total = videoCards.length;
+
+      if (dir === 1) {
+        // next
+        videoIndex = (videoIndex + 1) % total;
+      } else {
+        // prev
+        videoIndex = (videoIndex - 1 + total) % total;
+      }
+
+      updateVideoCarousel();
+    };
+
+    updateVideoCarousel();
+
+    window.addEventListener("resize", updateVideoCarousel);
+
+    document.addEventListener("contextmenu", e => e.preventDefault());
+
+    const videos = document.querySelectorAll(".video-card video, .video-card iframe");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const video = entry.target.querySelector("video");
+        const iframe = entry.target.querySelector("iframe");
+
+        // If card is NOT visible → pause/stop
+        if (!entry.isIntersecting) {
+          if (video) {
+            video.pause();
+            video.currentTime = 0;
+          }
+
+          // YouTube stop hack (reload iframe)
+          if (iframe) {
+            iframe.src = iframe.src;
+          }
+        }
+      });
+    }, {
+      threshold: 0.4
+    });
+
+    // observe each video card
+    document.querySelectorAll(".video-card").forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+
+</html>
