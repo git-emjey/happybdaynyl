@@ -8,7 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* ── Tokens ─────────────────────────────────────────── */
     :root {
       --black: #0d0d0d;
       --off-white: #f5f0e8;
@@ -34,7 +33,6 @@
       overflow-x: hidden;
     }
 
-    /* ── Confetti rain ──────────────────────────────────── */
     #confetti-canvas {
       position: fixed;
       top: 0;
@@ -45,7 +43,6 @@
       z-index: 0;
     }
 
-    /* ── Hero ───────────────────────────────────────────── */
     .hero {
       position: relative;
       z-index: 1;
@@ -95,7 +92,6 @@
       transform: rotate(-1.5deg);
     }
 
-    /* ── Section wrapper ────────────────────────────────── */
     .section {
       position: relative;
       z-index: 1;
@@ -119,7 +115,6 @@
       margin-bottom: 48px;
     }
 
-    /* ── VIDEO SPOTLIGHT ────────────────────────────────── */
     .video-section {
       background: #111;
       border-top: 1px solid var(--border);
@@ -147,7 +142,6 @@
       display: block;
     }
 
-    /* Placeholder shown when no video is set */
     .video-placeholder {
       position: absolute;
       inset: 0;
@@ -183,7 +177,6 @@
       color: var(--red);
     }
 
-    /* ── PHOTO GRID ─────────────────────────────────────── */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -213,7 +206,6 @@
       display: block;
     }
 
-    /* The "replace me" placeholder card */
     .photo-card--placeholder {
       display: flex;
       flex-direction: column;
@@ -253,13 +245,11 @@
       opacity: 1;
     }
 
-    /* ── FORUM ──────────────────────────────────────────── */
     .forum-wrap {
       max-width: 720px;
       margin-inline: auto;
     }
 
-    /* Compose box */
     .forum-compose {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -341,7 +331,6 @@
       transform: scale(0.97);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -365,7 +354,6 @@
       opacity: 1;
     }
 
-    /* Comment list */
     .forum-count {
       font-size: 0.75rem;
       letter-spacing: 0.15em;
@@ -487,7 +475,7 @@
       margin-bottom: 8px;
     }
 
-    /* ── FOOTER ─────────────────────────────────────────── */
+
     footer {
       position: relative;
       z-index: 1;
@@ -509,7 +497,6 @@
       font-size: 0.9rem;
     }
 
-    /* ── Lightbox ───────────────────────────────────────── */
     .lightbox {
       display: none;
       position: fixed;
@@ -544,7 +531,6 @@
       line-height: 1;
     }
 
-    /* ── How-to banner (remove before deploy) ───────────── */
     .howto {
       background: #1a1200;
       border: 1px dashed var(--yellow);
@@ -603,8 +589,6 @@
         border-radius: 2px;
       }
     }
-
-    /* ───────── VIDEO CAROUSEL (PATCH ONLY) ───────── */
 
     .carousel-container {
       position: relative;
@@ -680,8 +664,6 @@
       }
     }
 
-    /* ═════ FAN / ROULETTE GALLERY ═════ */
-
     .fan-container {
       position: relative;
       height: 400px;
@@ -696,7 +678,6 @@
     .fan-wheel {
       position: relative;
       width: 375px;
-      /* 300 × 1.25 */
       height: 375px;
       transform-style: preserve-3d;
       transition: transform 0.8s cubic-bezier(.22, 1, .36, 1);
@@ -705,7 +686,6 @@
     .fan-item {
       position: absolute;
       width: 175px;
-      /* 140 × 1.25 */
       height: 175px;
       left: 50%;
       top: 50%;
@@ -723,7 +703,6 @@
       object-fit: cover;
     }
 
-    /* buttons */
     .fan-btn {
       position: absolute;
       top: 50%;
@@ -757,7 +736,6 @@
 
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- ═══════════════ HERO ═══════════════ -->
   <div class="hero">
     <p class="hero__eyebrow">⚠️ A public announcement ⚠️</p>
     <h1 class="hero__title">Happy<br><span>Birthday</span><br>Aldrin Nyl<br>Conde</h1>
@@ -769,7 +747,6 @@
     <div class="hero__age-badge">Officially 21 years old 🎂</div>
   </div>
 
-  <!-- ═══════════════ VIDEO SPOTLIGHT ═══════════════ -->
   <div class="video-section">
     <div class="section">
       <p class="section__label">Exhibit A — The Video</p>
@@ -817,22 +794,10 @@
     </div>
   </div>
 
-  <!-- ═══════════════ PHOTO GALLERY ═══════════════ -->
   <div class="section">
     <p class="section__label">Exhibit B — The Archive</p>
     <h2 class="section__title">A Life Poorly Documented</h2>
 
-    <!--
-    HOW TO ADD PHOTOS
-    Replace the placeholder cards below with real ones like this:
-
-    <div class="photo-card" onclick="openLightbox(this)">
-      <img src="photo1.jpg" alt="That time at the beach" />
-      <div class="photo-card__caption">That time at the beach (2019)</div>
-    </div>
-
-    Put your image files next to index.html in the repo.
-  -->
     <div class="photo-grid">
 
       <!-- Placeholder slots — replace with real photos -->
@@ -925,7 +890,6 @@
     </div>
   </div>
 
-  <!-- ═══════════════ FORUM ═══════════════ -->
   <div style="background:#0d0d0d; border-top:1px solid var(--border);">
     <div class="section">
       <p class="section__label">Exhibit C — Public Testimony</p>
@@ -933,7 +897,6 @@
 
       <div class="forum-wrap">
 
-        <!-- Compose -->
         <div class="forum-compose">
           <div class="forum-compose__row">
             <input class="forum-input" id="inp-name" type="text" placeholder="Your name" maxlength="40" />
@@ -947,17 +910,14 @@
           </div>
         </div>
 
-        <!-- Count -->
         <p class="forum-count" id="forum-count">Loading comments…</p>
 
-        <!-- List -->
         <div class="comment-list" id="comment-list"></div>
 
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <div class="section">
@@ -970,7 +930,6 @@
 
       <div class="fan-wheel" id="fanWheel">
 
-        <!-- ADD YOUR SPECIAL PICTURES HERE -->
         <div class="fan-item"><img src="pics/spic1.jpg" alt=""></div>
         <div class="fan-item"><img src="pics/spic2.jpg" alt=""></div>
         <div class="fan-item"><img src="pics/spic3.jpg" alt=""></div>
@@ -987,22 +946,18 @@
     </p>
   </div>
 
-  <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer>
     <div class="footer-title">We Love You ❤️</div>
     <p class="footer-sub">Made with questionable affection · Happy Birthday Nyl!!</p>
   </footer>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox__close" onclick="closeLightbox()">✕</button>
     <img id="lightbox-img" src="" alt="" />
   </div>
 
   <script type="module">
-    /* ── Lightbox ── */
     window.openLightbox = function (card) {
-      /* ── Lightbox ── */
       window.openLightbox = function (card) {
         const img = card.querySelector('img');
         if (!img) return;
@@ -1026,7 +981,6 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    /* ── Confetti ── */
     (function () {
       const canvas = document.getElementById('confetti-canvas');
       const ctx = canvas.getContext('2d');
@@ -1071,13 +1025,10 @@
       measurementId: "G-075MM1XENE"
     };
 
-    /* ── Forum constants ── */
     const REACTIONS = ['😂', '🔥', '💀', '🎂', '👑'];
     const AVATAR_COLORS = ['#ffe135', '#e8202a', '#4ecdc4', '#ff6b6b', '#a8e6cf', '#ffaaa5', '#ffd93d', '#6bcb77'];
-    // localStorage key used only to remember which reactions THIS user clicked
     const MY_REACTIONS_KEY = 'bday_my_reactions_v1';
 
-    /* ── Firebase init (module shim via CDN) ── */
     import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js').then(({ initializeApp }) => {
       import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js').then(({
         getFirestore, collection, addDoc, onSnapshot,
@@ -1088,7 +1039,6 @@
         const db = getFirestore(app);
         const col = collection(db, 'roast_comments');
 
-        /* ── Helpers ── */
         function myReactions() {
           try { return JSON.parse(localStorage.getItem(MY_REACTIONS_KEY)) || {}; }
           catch { return {}; }
@@ -1121,7 +1071,6 @@
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        /* ── Render ── */
         function renderComments(docs) {
           const list = document.getElementById('comment-list');
           const count = document.getElementById('forum-count');
@@ -1162,11 +1111,9 @@
           }).join('');
         }
 
-        /* ── Real-time listener ── */
         const q = query(col, orderBy('createdAt', 'desc'));
         onSnapshot(q, snap => renderComments(snap.docs));
 
-        /* ── Post comment ── */
         window.postComment = async function () {
           const name = document.getElementById('inp-name').value.trim();
           const emoji = document.getElementById('inp-emoji').value.trim();
@@ -1195,7 +1142,6 @@
           }
         };
 
-        /* ── React ── */
         window.reactTo = async function (docId, emoji) {
           const mine = myReactions();
           const myR = mine[docId] || {};
@@ -1209,16 +1155,14 @@
               [`reactions.${emoji}`]: increment(already ? -1 : 1)
             });
           } catch (e) {
-            // roll back local state on failure
             saveMyReaction(docId, emoji, already);
             console.error(e);
           }
         };
 
-      }); // firestore
-    }); // firebase-app
+      });
+    });
 
-    /* ── Toast ── */
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1226,14 +1170,12 @@
       setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    // Enter to post
     document.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey && document.activeElement.id === 'inp-msg') {
         e.preventDefault(); window.postComment && window.postComment();
       }
     });
 
-    // Show loading state while Firebase initialises
     document.getElementById('forum-count').textContent = 'Loading comments…';
     document.getElementById('comment-list').innerHTML =
       `<div class="forum-empty"><div class="forum-empty__icon">⏳</div>Connecting to the roast board…</div>`;
@@ -1256,7 +1198,6 @@
         if (!video) return;
 
         if (isActive) {
-          // only autoplay if user interacted OR manual navigation happened
           if (userInteracting) {
             video.play().catch(() => { });
           }
@@ -1268,9 +1209,8 @@
 
     let userInteracting = false;
 
-    // only mark interaction when user touches NAV buttons (not whole page)
     window.moveVideo = function (dir) {
-      userInteracting = true; // <-- only here now
+      userInteracting = true; // 
 
       const total = videoCards.length;
 
@@ -1283,15 +1223,12 @@
       updateVideoCarousel();
     };
 
-    // 🔥 SMOOTH INFINITE LOOP (no "stop")
     window.moveVideo = function (dir) {
       const total = videoCards.length;
 
       if (dir === 1) {
-        // next
         videoIndex = (videoIndex + 1) % total;
       } else {
-        // prev
         videoIndex = (videoIndex - 1 + total) % total;
       }
 
@@ -1308,7 +1245,6 @@
       });
     }
 
-    // stop video activity when user interacts with Exhibit C
     document.getElementById("inp-name").addEventListener("focus", pauseAllVideos);
     document.getElementById("inp-emoji").addEventListener("focus", pauseAllVideos);
     document.getElementById("inp-msg").addEventListener("focus", pauseAllVideos);
@@ -1323,7 +1259,6 @@
 
         if (!video) return;
 
-        // ONLY pause when fully out of view
         if (entry.intersectionRatio < 0.2) {
           video.pause();
         }
@@ -1332,7 +1267,6 @@
       threshold: [0.2, 0.4, 0.6]
     });
 
-    // observe each video card
     document.querySelectorAll(".video-card").forEach(card => {
       observer.observe(card);
     });
@@ -1363,7 +1297,6 @@
       fanWheel.style.transform = `rotateY(${-fanIndex * angleStep}deg)`;
     };
 
-    // initialize
     layoutFan();
     window.spinFan(0);
   </script>
