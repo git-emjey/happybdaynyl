@@ -679,6 +679,77 @@
         padding: 0 6px;
       }
     }
+
+    /* ═════ FAN / ROULETTE GALLERY ═════ */
+
+    .fan-container {
+      position: relative;
+      height: 400px;
+      /* 420 × 1.25 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1300px;
+      margin-top: 40px;
+    }
+
+    .fan-wheel {
+      position: relative;
+      width: 375px;
+      /* 300 × 1.25 */
+      height: 375px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .fan-item {
+      position: absolute;
+      width: 175px;
+      /* 140 × 1.25 */
+      height: 175px;
+      left: 50%;
+      top: 50%;
+      margin: -87.5px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .fan-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* buttons */
+    .fan-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--yellow);
+      background: rgba(255, 225, 53, 0.1);
+      color: var(--yellow);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .fan-btn:hover {
+      background: rgba(255, 225, 53, 0.25);
+    }
+
+    .fan-btn.left {
+      left: 10px;
+    }
+
+    .fan-btn.right {
+      right: 10px;
+    }
   </style>
 </head>
 
@@ -718,7 +789,7 @@
             </div>
           </div>
 
-          <div class="video-card active">
+          <div class="video-card">
             <div class="video-wrapper">
               <video controls controlsList="nodownload noplaybackrate">
                 <source src="vids/vid2.mp4" type="video/mp4">
@@ -726,7 +797,7 @@
             </div>
           </div>
 
-          <div class="video-card active">
+          <div class="video-card">
             <div class="video-wrapper">
               <video controls controlsList="nodownload noplaybackrate">
                 <source src="vids/vid3.mp4" type="video/mp4">
@@ -888,6 +959,33 @@
 
   <!-- Toast -->
   <div class="toast" id="toast"></div>
+
+  <div class="section">
+    <p class="section__label">Exhibit D — Special Vault</p>
+    <h2 class="section__title">The Forbidden Collection</h2>
+
+    <div class="fan-container">
+
+      <button class="fan-btn left" onclick="spinFan(-1)">❮</button>
+
+      <div class="fan-wheel" id="fanWheel">
+
+        <!-- ADD YOUR SPECIAL PICTURES HERE -->
+        <div class="fan-item"><img src="pics/spic1.jpg" alt=""></div>
+        <div class="fan-item"><img src="pics/spic2.jpg" alt=""></div>
+        <div class="fan-item"><img src="pics/spic3.jpg" alt=""></div>
+        <div class="fan-item"><img src="pics/spic4.jpg" alt=""></div>
+
+      </div>
+
+      <button class="fan-btn right" onclick="spinFan(1)">❯</button>
+
+    </div>
+
+    <p style="text-align:center; color: var(--muted); font-size:0.85rem; margin-top:16px;">
+      Click to rotate the collection like a cursed roulette wheel 🎡
+    </p>
+  </div>
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer>
@@ -1151,20 +1249,28 @@
 
       videoCards.forEach((c, i) => {
         const video = c.querySelector("video");
+        const isActive = i === videoIndex;
 
-        c.classList.toggle("active", i === videoIndex);
+        c.classList.toggle("active", isActive);
 
-        // ▶️ PLAY only active video
-        if (video) {
-          if (i === videoIndex) {
+        if (!video) return;
+
+        if (isActive) {
+          // only autoplay if user interacted OR manual navigation happened
+          if (userInteracting) {
             video.play().catch(() => { });
-          } else {
-            video.pause();
-            video.currentTime = 0; // optional: reset
           }
+        } else {
+          video.pause();
         }
       });
     }
+
+    let userInteracting = false;
+
+    document.addEventListener("touchstart", () => userInteracting = true, { passive: true });
+    document.addEventListener("mousedown", () => userInteracting = true);
+    document.addEventListener("keydown", () => userInteracting = true);
 
     // 🔥 SMOOTH INFINITE LOOP (no "stop")
     window.moveVideo = function (dir) {
@@ -1192,29 +1298,52 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const video = entry.target.querySelector("video");
-        const iframe = entry.target.querySelector("iframe");
 
-        // If card is NOT visible → pause/stop
-        if (!entry.isIntersecting) {
-          if (video) {
-            video.pause();
-            video.currentTime = 0;
-          }
+        if (!video) return;
 
-          // YouTube stop hack (reload iframe)
-          if (iframe) {
-            iframe.src = iframe.src;
-          }
+        // ONLY pause when fully out of view
+        if (entry.intersectionRatio < 0.2) {
+          video.pause();
         }
       });
     }, {
-      threshold: 0.4
+      threshold: [0.2, 0.4, 0.6]
     });
 
     // observe each video card
     document.querySelectorAll(".video-card").forEach(card => {
       observer.observe(card);
     });
+
+    let fanIndex = 0;
+    const fanWheel = document.getElementById("fanWheel");
+    const fanItems = document.querySelectorAll(".fan-item");
+
+    function layoutFan() {
+      const angleStep = 360 / fanItems.length;
+
+      fanItems.forEach((item, i) => {
+        const angle = i * angleStep;
+        const radius = 255;
+
+        item.style.transform = `
+      rotateY(${angle}deg)
+      translateZ(${radius}px)
+    `;
+      });
+    }
+
+    window.spinFan = function (dir) {
+      const total = fanItems.length;
+      fanIndex = (fanIndex + dir + total) % total;
+
+      const angleStep = 360 / total;
+      fanWheel.style.transform = `rotateY(${-fanIndex * angleStep}deg)`;
+    };
+
+    // initialize
+    layoutFan();
+    window.spinFan(0);
   </script>
 
 </body>
