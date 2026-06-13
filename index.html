@@ -759,7 +759,7 @@
 
   <!-- ═══════════════ HERO ═══════════════ -->
   <div class="hero">
-    <p class="hero__eyebrow">⚠️ A public service announcement ⚠️</p>
+    <p class="hero__eyebrow">⚠️ A public announcement ⚠️</p>
     <h1 class="hero__title">Happy<br><span>Birthday</span><br>Aldrin Nyl<br>Conde</h1>
     <p class="hero__sub">
       We gathered the most incriminating evidence we could find.
@@ -1302,6 +1302,17 @@
 
     window.addEventListener("resize", updateVideoCarousel);
 
+    function pauseAllVideos() {
+      document.querySelectorAll(".video-card video").forEach(v => {
+        v.pause();
+      });
+    }
+
+    // stop video activity when user interacts with Exhibit C
+    document.getElementById("inp-name").addEventListener("focus", pauseAllVideos);
+    document.getElementById("inp-emoji").addEventListener("focus", pauseAllVideos);
+    document.getElementById("inp-msg").addEventListener("focus", pauseAllVideos);
+
     document.addEventListener("contextmenu", e => e.preventDefault());
 
     const videos = document.querySelectorAll(".video-card video, .video-card iframe");
@@ -1355,17 +1366,6 @@
     // initialize
     layoutFan();
     window.spinFan(0);
-
-    function pauseAllVideos() {
-      document.querySelectorAll(".video-card video").forEach(v => {
-        v.pause();
-      });
-    }
-
-    // stop video activity when user interacts with Exhibit C
-    document.getElementById("inp-name").addEventListener("focus", pauseAllVideos);
-    document.getElementById("inp-emoji").addEventListener("focus", pauseAllVideos);
-    document.getElementById("inp-msg").addEventListener("focus", pauseAllVideos);
   </script>
 
 </body>
